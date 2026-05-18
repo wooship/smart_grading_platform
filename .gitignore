@@ -57,5 +57,8 @@ static/uploads/
 # Examples (third-party reference code)
 examples/
 
+# OpenCode orchestration config
+.sisyphus/
+
 # OS
 Thumbs.db

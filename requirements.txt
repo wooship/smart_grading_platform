@@ -1,0 +1,17 @@
+flask
+python-dotenv
+google-generativeai
+Pillow
+requests
+reportlab
+
+# PDF 处理相关依赖
+pypdf>=6.0.0
+pdf2image>=1.16.0
+pytesseract>=0.3.10
+pdfplumber>=0.11.0
+pdfminer.six>=20221105
+pymupdf>=1.23.0
+
+# 其他工具依赖
+numpy>=1.24.0  # 可选，用于高级图像处理

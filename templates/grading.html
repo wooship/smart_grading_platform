@@ -1,0 +1,210 @@
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>智阅平台 - 正在批改</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#30e87a",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112117",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Noto Sans SC"],
+                        "sans": ["Noto Sans SC", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans SC', 'Lexend', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .spin {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0e1b13] dark:text-white transition-colors duration-300">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+    <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#d0e7d9] dark:border-white/10 px-6 py-3 bg-white dark:bg-background-dark">
+        <div class="flex items-center gap-4 text-[#0e1b13] dark:text-white">
+            <div class="size-8 text-primary">
+                <span class="material-symbols-outlined text-3xl">school</span>
+            </div>
+            <h2 class="text-xl font-bold leading-tight tracking-tight text-[#0e1b13] dark:text-white">智阅平台 - 正在批改</h2>
+        </div>
+    </header>
+<main class="flex flex-1 justify-center py-12 px-6">
+<div class="layout-content-container flex flex-col max-w-[640px] flex-1">
+<div class="bg-white dark:bg-[#1a2e22] rounded-xl shadow-sm border border-[#e7f3ec] dark:border-[#2a3d31] p-8 md:p-12">
+<div class="text-center mb-8">
+<h1 id="dynamicStatusTitle" class="text-[#0e1b13] dark:text-white tracking-tight text-[32px] font-bold leading-tight pb-2">准备中...</h1>
+<p class="text-[#4e976b] text-sm">正在自动评阅考试 ID: {{ exam_id }}</p>
+</div>
+<div class="flex flex-col gap-3 mb-10">
+<div class="flex gap-6 justify-between items-end">
+<p class="text-[#0e1b13] dark:text-white text-base font-medium leading-normal">当前进度</p>
+<p id="progressPercent" class="text-primary text-2xl font-bold leading-none">0%</p>
+</div>
+<div class="rounded-full bg-[#d0e7d9] dark:bg-[#2a3d31] h-3 overflow-hidden">
+<div id="progressBar" class="h-full rounded-full bg-primary transition-all duration-500" style="width: 0%;"></div>
+</div>
+<div class="flex items-center gap-2 text-[#4e976b] text-sm font-normal mt-2">
+<span id="stepIcon" class="material-symbols-outlined text-sm">schedule</span>
+<span id="stepDescription">准备中...</span>
+</div>
+</div>
+<div class="space-y-4 mb-10">
+<div id="step-uploaded" class="flex items-center gap-4 px-4 py-3 rounded-lg border border-[#e7f3ec] dark:border-[#2a3d31] transition-all">
+<span class="material-symbols-outlined">radio_button_unchecked</span>
+<p class="text-[#0e1b13] dark:text-white text-base font-normal">已上传试卷</p>
+</div>
+<div id="step-splitting" class="flex items-center gap-4 px-4 py-3 rounded-lg border border-[#e7f3ec] dark:border-[#2a3d31] transition-all">
+<span class="material-symbols-outlined">radio_button_unchecked</span>
+<p class="text-[#0e1b13] dark:text-white text-base font-normal">正在分割题目</p>
+</div>
+<div id="step-awaiting_answer_key" class="flex items-center gap-4 px-4 py-3 rounded-lg border border-[#e7f3ec] dark:border-[#2a3d31] transition-all">
+<span class="material-symbols-outlined">radio_button_unchecked</span>
+<p class="text-[#0e1b13] dark:text-white text-base font-normal">等待上传标准答案</p>
+</div>
+<div id="step-extracting_answers" class="flex items-center gap-4 px-4 py-3 rounded-lg border border-[#e7f3ec] dark:border-[#2a3d31] transition-all">
+<span class="material-symbols-outlined">radio_button_unchecked</span>
+<p class="text-[#0e1b13] dark:text-white text-base font-normal">正在提取标准答案</p>
+</div>
+<div id="step-grading" class="flex items-center gap-4 px-4 py-3 rounded-lg border border-[#e7f3ec] dark:border-[#2a3d31] transition-all">
+<span class="material-symbols-outlined">radio_button_unchecked</span>
+<p class="text-[#0e1b13] dark:text-white text-base font-normal">正在自动批改</p>
+</div>
+<div id="step-review_ready" class="flex items-center gap-4 px-4 py-3 rounded-lg border border-[#e7f3ec] dark:border-[#2a3d31] transition-all">
+<span class="material-symbols-outlined">radio_button_unchecked</span>
+<p class="text-[#0e1b13] dark:text-white text-base font-normal">准备人工审核</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<script>
+    const examId = {{ exam_id }};
+    const progressPercentEl = document.getElementById('progressPercent');
+    const progressBarEl = document.getElementById('progressBar');
+    const stepDescriptionEl = document.getElementById('stepDescription');
+    const stepIconEl = document.getElementById('stepIcon');
+    const dynamicStatusTitleEl = document.getElementById('dynamicStatusTitle');
+    let pollingInterval;
+
+    const STATUS_ORDER = [
+        'uploaded',
+        'splitting',
+        'processing_split',
+        'processing',
+        'awaiting_answer_key',
+        'extracting_answers',
+        'grading',
+        'review_ready',
+        'completed'
+    ];
+
+    function updateStepVisualization(currentStatus) {
+        const currentIndex = STATUS_ORDER.indexOf(currentStatus);
+
+        STATUS_ORDER.forEach((status, index) => {
+            const stepId = `step-${status}`;
+            const stepElement = document.getElementById(stepId);
+            if (!stepElement) return;
+
+            const iconEl = stepElement.querySelector('.material-symbols-outlined');
+            
+            // Reset styles
+            stepElement.classList.remove('bg-primary/10', 'border-primary/30', 'opacity-50');
+            iconEl.classList.remove('text-primary', 'text-gray-500', 'spin');
+            iconEl.innerText = 'radio_button_unchecked';
+
+            if (index < currentIndex) {
+                // Completed step
+                stepElement.classList.add('bg-primary/10');
+                iconEl.classList.add('text-primary');
+                iconEl.innerText = 'check_circle';
+            } else if (index === currentIndex) {
+                // Current step
+                stepElement.classList.remove('opacity-50');
+                 stepElement.classList.add('bg-primary/10', 'border-primary/30');
+                iconEl.classList.add('text-primary', 'spin');
+                iconEl.innerText = 'autorenew';
+            } else {
+                // Future step
+                stepElement.classList.add('opacity-50');
+            }
+        });
+    }
+
+    function checkStatus() {
+        fetch(`/api/grading_status/${examId}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Update progress bar and text
+                progressPercentEl.innerText = `${data.progress || 0}%`;
+                progressBarEl.style.width = `${data.progress || 0}%`;
+                
+                // Update dynamic descriptions
+                const currentStepText = data.current_step || '加载中...';
+                stepDescriptionEl.innerText = currentStepText;
+                dynamicStatusTitleEl.innerText = currentStepText; // Sync title with step description
+                
+                // Update the detailed step visualization
+                updateStepVisualization(data.status);
+
+                // Handle redirects
+                if (data.redirect_url) {
+                    clearInterval(pollingInterval);
+                    window.location.href = data.redirect_url;
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching grading status:', error);
+                stepDescriptionEl.innerText = '获取状态失败，请检查网络。';
+                stepIconEl.innerText = 'error';
+                // Don't stop polling on error, it might be a temporary issue
+            });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        checkStatus(); // Initial check
+        pollingInterval = setInterval(checkStatus, 2000); // Poll every 2 seconds
+    });
+</script>
+</body>
+</html>

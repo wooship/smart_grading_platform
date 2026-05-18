@@ -1,0 +1,111 @@
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>智阅平台</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#30e87a",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112117",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Noto Sans SC"],
+                        "sans": ["Noto Sans SC", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans SC', 'Lexend', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0e1b13] dark:text-white transition-colors duration-300">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7f3ec] dark:border-[#2a3d31] px-10 py-3 bg-white dark:bg-[#1a2e22]">
+<div class="flex items-center gap-4 text-[#0e1b13] dark:text-white">
+<div class="size-6 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">school</span>
+</div>
+<h2 class="text-[#0e1b13] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">智阅平台</h2>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-12 px-6">
+<div class="layout-content-container flex flex-col max-w-[640px] flex-1">
+<div class="bg-white dark:bg-[#1a2e22] rounded-xl shadow-sm border border-[#e7f3ec] dark:border-[#2a3d31] p-8 md:p-12">
+<div class="text-center mb-8">
+<h1 class="text-[#0e1b13] dark:text-white tracking-tight text-[32px] font-bold leading-tight pb-2">正在批改试卷中...</h1>
+<p class="text-[#4e976b] text-sm">正在自动评阅 “期中物理考试”</p>
+</div>
+<div class="flex flex-col gap-3 mb-10">
+<div class="flex gap-6 justify-between items-end">
+<p class="text-[#0e1b13] dark:text-white text-base font-medium leading-normal">正在处理学生答卷</p>
+<p class="text-primary text-2xl font-bold leading-none">65%</p>
+</div>
+<div class="rounded-full bg-[#d0e7d9] dark:bg-[#2a3d31] h-3 overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-1000" style="width: 65%;"></div>
+</div>
+<div class="flex items-center gap-2 text-[#4e976b] text-sm font-normal">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>预计剩余时间：4 分钟</span>
+</div>
+</div>
+<div class="space-y-4 mb-10">
+<div class="flex items-center gap-4 px-4 py-3 bg-[#f8fcfa] dark:bg-[#14261b] rounded-lg border border-[#e7f3ec] dark:border-[#2a3d31]">
+<span class="material-symbols-outlined text-primary font-bold">check_circle</span>
+<p class="text-[#0e1b13] dark:text-white text-base font-normal">已识别试卷页数</p>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 bg-[#f8fcfa] dark:bg-[#14261b] rounded-lg border border-[#e7f3ec] dark:border-[#2a3d31]">
+<span class="material-symbols-outlined text-primary font-bold">check_circle</span>
+<p class="text-[#0e1b13] dark:text-white text-base font-normal">已识别题目结构</p>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 bg-[#30e87a]/10 border border-primary/30 rounded-lg">
+<span class="text-lg">⏳</span>
+<p class="text-[#0e1b13] dark:text-white text-base font-semibold">正在分析 student 作答 (50/100)</p>
+<span class="ml-auto flex gap-1">
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+<span class="w-1.5 h-1.5 bg-primary rounded-full"></span>
+</span>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 opacity-50">
+<span class="material-symbols-outlined text-[#4e976b]">radio_button_unchecked</span>
+<p class="text-[#0e1b13] dark:text-white text-base font-normal">老师复验</p>
+</div>
+<div class="flex items-center gap-4 px-4 py-3 opacity-50">
+<span class="material-symbols-outlined text-[#4e976b]">radio_button_unchecked</span>
+<p class="text-[#0e1b13] dark:text-white text-base font-normal">生成最终评分报告</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-4">
+<button class="w-full py-3 px-6 bg-transparent border-2 border-[#d0e7d9] dark:border-[#2a3d31] hover:bg-background-light dark:hover:bg-background-dark text-[#0e1b13] dark:text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">print</span>
+                            打印报告
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

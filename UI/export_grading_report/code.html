@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>导出报告 - 智阅平台</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.material.io/symbols/v121/material-symbols-outlined.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#30e87a",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112117",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Noto Sans SC", "sans-serif"],
+                        "sans": ["Noto Sans SC", "Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: "Noto Sans SC", "Lexend", sans-serif
+        }
+        .checkbox-custom:checked {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuCkJfu52ypLfC8IK8JSbaeCd-pR7O_Kxhf0Qn6UbDNyRCAGTZiR8h-FOOyIqYL6ypHoqOLoVG7DsJzQ3GudtgOUdWgR-MMLLX1VuTqfoGbfKDH2cDZOHDe5C1h7jwCZdOQy5uEg1dZcPN7hlr0gvqV48XNJJP-Bek6y92kMW3Cncr2qQNpWyjVtidavn2yHW1N4ro_8a0f8Ra-Hi3nTuKsdWasXKtKwePe1HauRaU1hd9AWhgrRhdHHN0c1RIhC7aXsndn2wSINRQU0)
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0e1b13] dark:text-white min-h-screen">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 px-6 py-4 md:px-10 dark:border-white/10">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8">
+<svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 11.2727C44 14.0109 39.8386 16.3957 33.69 17.6364C39.8386 18.877 44 21.2618 44 24C44 26.7382 39.8386 29.123 33.69 30.3636C39.8386 31.6043 44 33.9891 44 36.7273C44 40.7439 35.0457 44 24 44C12.9543 44 4 40.7439 4 36.7273C4 33.9891 8.16144 31.6043 14.31 30.3636C8.16144 29.123 4 26.7382 4 24C4 21.2618 8.16144 18.877 14.31 17.6364C8.16144 16.3957 4 14.0109 4 11.2727C4 7.25611 12.9543 4 24 4C35.0457 4 44 7.25611 44 11.2727Z"></path>
+</svg>
+</div>
+<h2 class="text-[#0e1b13] dark:text-white text-xl font-bold leading-tight tracking-tight">智阅平台</h2>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center py-12 px-6">
+<div class="layout-content-container flex flex-col max-w-[640px] w-full bg-white dark:bg-background-dark/50 p-8 rounded-xl shadow-sm border border-primary/10">
+<div class="flex flex-col items-center mb-8">
+<div class="mb-4 bg-primary/20 p-4 rounded-full">
+<span class="material-symbols-outlined text-primary text-5xl font-bold">check_circle</span>
+</div>
+<h1 class="text-[#0e1b13] dark:text-white text-[32px] font-bold leading-tight text-center">阅卷已完成</h1>
+<p class="text-[#0e1b13]/60 dark:text-white/60 text-center mt-2">所有学生试卷已处理完毕并校验成功</p>
+</div>
+<div class="flex flex-wrap gap-4 mb-8">
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-6 border border-primary/10 bg-background-light dark:bg-background-dark/30">
+<p class="text-[#0e1b13]/70 dark:text-white/70 text-sm font-medium leading-normal">总计份数</p>
+<p class="text-[#0e1b13] dark:text-white tracking-light text-3xl font-bold leading-tight">共 45 份试卷</p>
+</div>
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl p-6 border border-primary/10 bg-background-light dark:bg-background-dark/30">
+<p class="text-[#0e1b13]/70 dark:text-white/70 text-sm font-medium leading-normal">班级表现</p>
+<p class="text-primary tracking-light text-3xl font-bold leading-tight">平均分: 78.4</p>
+</div>
+</div>
+<div class="mb-8">
+<h3 class="text-[#0e1b13] dark:text-white text-lg font-bold leading-tight tracking-tight pb-4">导出选项</h3>
+<div class="space-y-2">
+<label class="flex items-center gap-x-4 p-4 rounded-lg border border-primary/10 hover:bg-background-light dark:hover:bg-white/5 transition-colors cursor-pointer group">
+<input checked="" class="checkbox-custom h-6 w-6 rounded border-primary/30 border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 focus:outline-none transition-all" type="checkbox"/>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#0e1b13]/60 dark:text-white/60 group-hover:text-primary transition-colors">table_view</span>
+<p class="text-[#0e1b13] dark:text-white text-base font-medium leading-normal">成绩表 (Excel)</p>
+</div>
+</label>
+<label class="flex items-center gap-x-4 p-4 rounded-lg border border-primary/10 hover:bg-background-light dark:hover:bg-white/5 transition-colors cursor-pointer group">
+<input checked="" class="checkbox-custom h-6 w-6 rounded border-primary/30 border-2 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0 focus:outline-none transition-all" type="checkbox"/>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#0e1b13]/60 dark:text-white/60 group-hover:text-primary transition-colors">picture_as_pdf</span>
+<p class="text-[#0e1b13] dark:text-white text-base font-medium leading-normal">批改后试卷 (PDF)</p>
+</div>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-bold text-lg py-4 px-6 rounded-xl flex items-center justify-center gap-3 transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined font-bold">download</span>
+                    一键导出
+                </button>
+<a class="group flex items-center justify-center gap-2 py-2 text-[#0e1b13]/60 dark:text-white/60 hover:text-primary transition-colors font-medium" href="#">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+<span>开始下一次批改</span>
+</a>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

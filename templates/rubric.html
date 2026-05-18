@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>智阅平台 - 上传标准答案</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#30e87a",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112117",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "Noto Sans SC", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', 'Noto Sans SC', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-[#0e1b13] dark:text-white">
+<div class="layout-container flex h-full grow flex-col">
+    <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#d0e7d9] dark:border-white/10 px-6 py-3 bg-white dark:bg-background-dark sticky top-0 z-50">
+        <div class="flex items-center gap-4 text-[#0e1b13] dark:text-white">
+            <div class="size-8 text-primary">
+                <span class="material-symbols-outlined text-3xl">school</span>
+            </div>
+            <h2 class="text-xl font-bold leading-tight tracking-tight text-[#0e1b13] dark:text-white">智阅平台 - 上传标准答案</h2>
+        </div>
+    </header>
+<main class="flex-1 flex justify-center py-10 px-4">
+<div class="layout-content-container flex flex-col max-w-[800px] flex-1">
+<div class="mb-8">
+<h1 class="text-center text-[32px] font-bold leading-tight mb-2">上传标准答案</h1>
+<p class="text-center text-gray-500 dark:text-gray-400">请提供标准答案文档，AI将自动提取题目答案和评分标准</p>
+</div>
+        <div class="bg-white dark:bg-white/5 rounded-xl border border-[#e7f3ec] dark:border-white/10 shadow-sm overflow-hidden">
+        <div class="p-8">
+        <div id="uploadArea" class="flex flex-col items-center gap-6 rounded-xl border-2 border-dashed border-[#d0e7d9] dark:border-white/20 px-6 py-14 bg-[#f8fbf9] dark:bg-white/5 hover:bg-primary/5 transition-colors cursor-pointer group" onclick="document.getElementById('fileInput').click()">
+        <div class="size-16 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+        <span class="material-symbols-outlined text-4xl">cloud_upload</span>
+        </div>
+        <div class="flex max-w-[480px] flex-col items-center gap-2">
+        <p class="text-lg font-bold leading-tight tracking-[-0.015em] text-center">请上传标准答案 (支持 PDF/图片/Word/TXT/Markdown)</p>
+        <p class="text-sm font-normal leading-normal text-gray-500 dark:text-gray-400 text-center">点击或拖拽文件至此区域上传，文件大小不超过20MB</p>
+        </div>
+        <button type="button" class="flex min-w-[120px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity">
+        <span class="truncate">选择文件</span>
+        </button>
+        <input id="fileInput" type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.txt,.md" class="hidden" onchange="handleFileSelect(event)">
+        </div>
+        <div id="fileInfo" class="mt-4 hidden">
+        <div class="flex items-center gap-3 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
+        <span class="material-symbols-outlined text-green-600 dark:text-green-400">check_circle</span>
+        <div class="flex-1">
+        <p class="text-sm font-medium text-green-800 dark:text-green-300">已选择文件: <span id="fileName" class="font-bold"></span></p>
+        <p class="text-xs text-green-600 dark:text-green-400">文件大小: <span id="fileSize"></span></p>
+        </div>
+        <button onclick="clearFile()" class="text-red-500 hover:text-red-700">
+        <span class="material-symbols-outlined">close</span>
+        </button>
+        </div>
+        </div>
+        </div>
+                </div>
+                <div class="mt-10 flex flex-col items-center gap-4">
+                    <button id="submitBtn" onclick="submitRubric()" class="flex min-w-[320px] max-w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl h-14 px-8 bg-primary text-background-dark text-lg font-bold leading-normal tracking-[0.015em] shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                        <span class="truncate">确认并开始批改</span>
+                        <span class="material-symbols-outlined">rocket_launch</span>
+                    </button>
+                    <div class="flex items-center gap-2 text-xs text-gray-500">
+                        <span class="material-symbols-outlined text-sm">shield</span>
+                        您的文档将被加密处理，仅用于本次辅助批改
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+     <script>
+        let selectedFile = null;
+        
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Validate file size (20MB)
+            if (file.size > 20 * 1024 * 1024) {
+                alert('文件大小不能超过20MB');
+                return;
+            }
+            
+            selectedFile = file;
+            
+            // Update UI
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = formatFileSize(file.size);
+            document.getElementById('fileInfo').classList.remove('hidden');
+        }
+        
+        function clearFile() {
+            selectedFile = null;
+            document.getElementById('fileInput').value = '';
+            document.getElementById('fileInfo').classList.add('hidden');
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        async function submitRubric() {
+            const examId = {{ exam_id }};
+            
+            if (!selectedFile) {
+                alert('请选择一个标准答案文件');
+                return;
+            }
+
+            let answerKeyPath = null;
+            try {
+                answerKeyPath = await uploadAnswerKey(examId, selectedFile);
+            } catch (error) {
+                alert('标准答案文件上传失败: ' + error.message);
+                return;
+            }
+            
+            const data = {
+                answer_key_path: answerKeyPath
+            };
+            
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '正在提交...';
+            btn.disabled = true;
+            
+            fetch(`/api/rubric/${examId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.redirect_url) {
+                    window.location.href = data.redirect_url;
+                } else {
+                    alert('错误: ' + (data.error || '未知错误'));
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('请求失败');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }
+        
+        async function uploadAnswerKey(examId, file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            const response = await fetch(`/api/upload_answer_key/${examId}`, {
+                method: 'POST',
+                body: formData
+            });
+            
+            if (!response.ok) {
+                throw new Error('上传失败');
+            }
+            
+            const data = await response.json();
+            return data.file_path;
+        }
+        
+        // Drag and drop support
+        const uploadArea = document.getElementById('uploadArea');
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('border-primary', 'bg-primary/10');
+        });
+        
+        uploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('border-primary', 'bg-primary/10');
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('border-primary', 'bg-primary/10');
+            
+            if (e.dataTransfer.files.length) {
+                document.getElementById('fileInput').files = e.dataTransfer.files;
+                handleFileSelect({ target: document.getElementById('fileInput') });
+            }
+        });
+    </script>
+</body>
+</html>
